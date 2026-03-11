@@ -64,10 +64,12 @@ MVP 版本只验证一条最核心的主链路：
 
 用户输入：
 
-- 简历内容
-- 目标岗位
-- 岗位描述（JD）
-- 面试类型（如项目面/行为面/综合面）
+1. 简历内容
+    1. 分块：包含自我陈述、工作经历、项目经历、校园经历、技能、证书等部分
+2. 目标岗位
+    1. 暂时先不分块
+3. 岗位描述（JD）
+4. 面试类型（如项目面/行为面/综合面）
 
 系统创建一场新的模拟面试。
 
@@ -143,13 +145,18 @@ MVP 版本只验证一条最核心的主链路：
 
 ### MVP Default Stack
 
-- Frontend: Next.js + TypeScript
+- Frontend: React + TypeScript
+- Frontend build tool: Vite
+- Frontend routing: React Router
 - UI: Tailwind CSS
-- Backend: FastAPI
-- Database: PostgreSQL
+- Backend language: Python
+- Backend framework: FastAPI
+- Database for local development: SQLite
+- Database for deployment: PostgreSQL
 - ORM: SQLAlchemy
 - Authentication: 暂不做完整登录系统，MVP 可先使用本地匿名会话或简单 demo 用户
-- AI integration: OpenAI-compatible API
+- AI provider for MVP: SiliconFlow
+- AI integration protocol: OpenAI-compatible API
 - Deployment:
   - Frontend: Vercel
   - Backend: Render 或 Railway
@@ -157,18 +164,43 @@ MVP 版本只验证一条最核心的主链路：
 
 ### Why This Stack
 
-- `Next.js + TypeScript`
+- `React + TypeScript`
   - 适合做表单、问答、报告页这类交互型前端
+  - 前端岗位和全栈项目里都非常常见，长期可用性强
   - 生态成熟，适合个人项目快速上线
-- `FastAPI`
+- `Vite`
+  - 现在 React 项目中非常主流，开发体验好
+  - 适合 MVP 快速开发，不需要为了第一版承担额外复杂度
+- `Python + FastAPI`
   - 写 AI 工作流接口、表单接口和 CRUD 都比较直接
   - 文档生成和调试体验好
+  - Python 在 AI 应用开发里仍然是最主流语言之一
+- `SQLite`
+  - 适合当前单人使用的 MVP，配置简单，开发成本低
+  - 数据可以直接落到本地数据库文件，便于先把产品跑通
 - `PostgreSQL`
-  - 足够支撑面试会话、问题、回答、反馈报告这些结构化数据
-  - 后续扩展检索、统计、标签也方便
-- `OpenAI-compatible API`
-  - 先把模型提供商抽象掉，后续切换成本更低
-  - 对个人项目来说，比一开始绑死某一家服务更稳
+  - 作为后续部署目标数据库，更适合线上托管和扩展
+- `SQLAlchemy`
+  - 让代码同时兼容本地 SQLite 和后续 PostgreSQL
+  - 在 Python 后端生态里足够主流、稳定，长期维护风险低
+- `SiliconFlow + OpenAI-compatible API`
+  - 先使用你现有余额，能更快验证 MVP
+  - 接口层保持兼容，后续切换其他提供商成本更低
+
+### Stack Selection Principle
+
+这套技术栈遵循几个原则：
+
+- 足够主流，能在招聘市场和开源社区里被广泛识别
+- 未来几年仍然大概率有持续使用价值
+- 不选明显过时、只在旧项目里常见的方案
+- 不选过于超前、生态和资料都还不稳定的方案
+
+按这个标准，MVP 当前不考虑：
+
+- 过重的全栈框架和复杂微服务拆分
+- 只在少数团队中试验的新工具链
+- 对个人项目收益不高的炫技型基础设施
 
 ## Model Strategy
 
@@ -191,8 +223,9 @@ MVP 里模型主要负责三件事：
 
 默认可以按下面的思路实现：
 
-- `LLM_PROVIDER`: OpenAI-compatible
-- `LLM_MODEL`: 一个成本和效果平衡较好的通用聊天模型
+- `LLM_PROVIDER`: siliconflow
+- `LLM_BASE_URL`: `https://api.siliconflow.cn/v1`
+- `LLM_MODEL`: 先选择一个通用聊天模型，后续按成本和效果再替换
 
 也就是说，代码层面要把“调用谁”做成配置，而不是写死在业务逻辑里。
 
@@ -240,6 +273,21 @@ MVP 阶段先把 prompt 设计成 3 类：
 - 模型调用只走后端，不在前端暴露 key
 
 这套方案的优点是实现成本低、资料多、适合个人项目快速迭代。
+
+## Storage Strategy
+
+当前 MVP 虽然只有你一个人使用，但历史记录仍然建议落数据库，而不是只放在前端内存或零散文件里。
+
+- 本地开发阶段使用 `SQLite`
+- 数据库存储路径默认是 `backend/data/app.db`
+- 存储内容包括：
+  - 每一场模拟面试
+  - 生成的问题
+  - 你的回答
+  - AI 返回的逐题反馈
+  - 最终总结报告
+
+这意味着：即使只有一个用户，历史记录和报告依然会被长期保存，后面也可以自然扩展到“历史回顾”和“趋势分析”。
 
 ## Data Model Draft
 
@@ -307,17 +355,145 @@ MVP 可以先按下面的接口拆分：
 - 不同岗位模板
 - 面试表现趋势分析
 
-## Repository Plan
+## Project Structure
 
-后续可以按下面的结构组织项目：
+当前项目骨架如下：
 
 ```text
 .
+├─ .gitignore
+├─ README.md
 ├─ frontend/
+│  ├─ .env.example
+│  ├─ index.html
+│  ├─ package.json
+│  ├─ tsconfig.json
+│  └─ src/
+│     ├─ App.tsx
+│     ├─ main.tsx
+│     ├─ styles.css
+│     ├─ components/
+│     │  └─ Layout.tsx
+│     ├─ pages/
+│     │  ├─ CreateSessionPage.tsx
+│     │  ├─ HistoryPage.tsx
+│     │  ├─ InterviewPage.tsx
+│     │  └─ ReportPage.tsx
+│     ├─ services/
+│     │  └─ api.ts
+│     └─ types/
+│        └─ interview.ts
 ├─ backend/
-├─ docs/
-└─ README.md
+│  ├─ .env.example
+│  ├─ pyproject.toml
+│  ├─ data/
+│  │  └─ .gitkeep
+│  ├─ tests/
+│  │  └─ __init__.py
+│  └─ app/
+│     ├─ __init__.py
+│     ├─ main.py
+│     ├─ api/
+│     │  ├─ __init__.py
+│     │  └─ routes/
+│     │     ├─ __init__.py
+│     │     ├─ health.py
+│     │     └─ sessions.py
+│     ├─ core/
+│     │  ├─ __init__.py
+│     │  └─ config.py
+│     ├─ db/
+│     │  ├─ __init__.py
+│     │  ├─ base.py
+│     │  └─ session.py
+│     ├─ llm/
+│     │  ├─ __init__.py
+│     │  ├─ client.py
+│     │  └─ providers/
+│     │     ├─ __init__.py
+│     │     └─ siliconflow.py
+│     ├─ models/
+│     │  ├─ __init__.py
+│     │  └─ interview.py
+│     ├─ schemas/
+│     │  ├─ __init__.py
+│     │  └─ interview.py
+│     └─ services/
+│        ├─ __init__.py
+│        ├─ interview_service.py
+│        └─ report_service.py
+└─ docs/
+   └─ architecture.md
 ```
+
+### File Responsibilities
+
+- `.gitignore`
+  - 忽略依赖目录、本地环境变量和本地 SQLite 数据库文件
+- `README.md`
+  - 项目总说明、MVP 边界、技术决策和目录说明
+- `frontend/.env.example`
+  - 前端本地环境变量示例，当前主要是后端 API 地址
+- `frontend/package.json`
+  - 前端依赖和运行脚本定义
+- `frontend/tsconfig.json`
+  - 前端 TypeScript 编译配置
+- `frontend/index.html`
+  - Vite 前端入口 HTML
+- `frontend/src/main.tsx`
+  - React 应用挂载入口
+- `frontend/src/App.tsx`
+  - 前端路由总入口
+- `frontend/src/styles.css`
+  - 当前全局样式占位文件
+- `frontend/src/components/Layout.tsx`
+  - 页面公共布局，例如头部导航
+- `frontend/src/pages/CreateSessionPage.tsx`
+  - 创建模拟面试的页面
+- `frontend/src/pages/InterviewPage.tsx`
+  - 面试问答主页面
+- `frontend/src/pages/ReportPage.tsx`
+  - 单场面试总结报告页面
+- `frontend/src/pages/HistoryPage.tsx`
+  - 历史记录页面
+- `frontend/src/services/api.ts`
+  - 前端请求后端 API 的封装入口
+- `frontend/src/types/interview.ts`
+  - 前端共享类型定义
+- `backend/.env.example`
+  - 后端环境变量示例，包括数据库地址和 SiliconFlow 配置
+- `backend/pyproject.toml`
+  - 后端依赖和 Python 项目配置
+- `backend/data/.gitkeep`
+  - 保留本地数据库目录，后续 `app.db` 会默认落在这里
+- `backend/tests/__init__.py`
+  - 后端测试目录占位
+- `backend/app/main.py`
+  - FastAPI 应用入口
+- `backend/app/api/routes/health.py`
+  - 健康检查接口
+- `backend/app/api/routes/sessions.py`
+  - 面试会话相关接口入口
+- `backend/app/core/config.py`
+  - 项目配置中心，读取数据库和模型相关配置
+- `backend/app/db/base.py`
+  - SQLAlchemy 模型基类
+- `backend/app/db/session.py`
+  - 数据库引擎和会话工厂
+- `backend/app/models/interview.py`
+  - 面试会话等数据库模型定义
+- `backend/app/schemas/interview.py`
+  - 接口请求/响应的数据结构定义
+- `backend/app/services/interview_service.py`
+  - 面试流程相关业务逻辑
+- `backend/app/services/report_service.py`
+  - 报告生成与汇总逻辑
+- `backend/app/llm/client.py`
+  - 统一的 LLM 调用入口
+- `backend/app/llm/providers/siliconflow.py`
+  - SiliconFlow 提供商适配层
+- `docs/architecture.md`
+  - 后续架构说明文档存放处
 
 ## Current Status
 

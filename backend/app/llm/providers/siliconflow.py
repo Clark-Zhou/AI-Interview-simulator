@@ -1,0 +1,2 @@
+"""SiliconFlow-specific adapter placeholder."""
+
