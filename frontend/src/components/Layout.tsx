@@ -1,3 +1,4 @@
+﻿// 该文件负责提供页面通用布局与顶部导航。
 import { Link } from "react-router-dom";
 import type { PropsWithChildren } from "react";
 
@@ -16,4 +17,5 @@ export function Layout({ children }: PropsWithChildren) {
     </>
   );
 }
+
 

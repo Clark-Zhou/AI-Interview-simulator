@@ -1,3 +1,4 @@
+﻿// 该文件负责挂载 React 应用并初始化路由容器。
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
@@ -12,4 +13,5 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     </BrowserRouter>
   </React.StrictMode>,
 );
+
 

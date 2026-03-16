@@ -1,3 +1,4 @@
+﻿// 该文件负责展示创建模拟面试会话的页面内容。
 export function CreateSessionPage() {
   return (
     <section className="page-section">
@@ -6,4 +7,5 @@ export function CreateSessionPage() {
     </section>
   );
 }
+
 

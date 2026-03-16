@@ -1,3 +1,4 @@
+﻿# 该文件负责声明后端项目依赖与构建配置。
 [project]
 name = "ai-interview-simulator-backend"
 version = "0.1.0"
@@ -13,4 +14,5 @@ dependencies = [
 [build-system]
 requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
+
 

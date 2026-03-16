@@ -1,3 +1,4 @@
+﻿/* 该文件负责定义全局样式与通用页面布局样式。 */
 :root {
   font-family: "Segoe UI", sans-serif;
   line-height: 1.5;
@@ -35,4 +36,5 @@ main {
   padding: 20px;
   margin-bottom: 20px;
 }
+
 

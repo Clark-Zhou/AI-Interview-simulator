@@ -1,3 +1,4 @@
+﻿// 该文件负责展示历史面试记录与报告入口页面内容。
 export function HistoryPage() {
   return (
     <section className="page-section">
@@ -6,4 +7,5 @@ export function HistoryPage() {
     </section>
   );
 }
+
 

@@ -1,3 +1,4 @@
+﻿// 该文件负责展示单场模拟面试总结报告页面内容。
 export function ReportPage() {
   return (
     <section className="page-section">
@@ -6,4 +7,5 @@ export function ReportPage() {
     </section>
   );
 }
+
 

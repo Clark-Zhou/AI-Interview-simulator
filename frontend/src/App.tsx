@@ -1,3 +1,4 @@
+﻿// 该文件负责定义前端根组件和页面路由映射。
 import { Navigate, Route, Routes } from "react-router-dom";
 
 import { Layout } from "./components/Layout";
@@ -19,4 +20,5 @@ export default function App() {
     </Layout>
   );
 }
+
 

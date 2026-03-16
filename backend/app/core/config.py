@@ -1,3 +1,4 @@
+﻿# 该文件负责定义后端运行配置与默认环境变量。
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -19,4 +20,5 @@ class Settings:
 
 
 settings = Settings()
+
 
