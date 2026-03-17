@@ -9,6 +9,10 @@ class CreateSessionRequest(BaseModel):
     interview_type: str
 
 
+class CreateSessionResponse(BaseModel):
+    session_id: str
+
+
 class SessionResponse(BaseModel):
     id: str
     role: str
