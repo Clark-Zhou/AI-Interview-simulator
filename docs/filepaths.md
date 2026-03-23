@@ -17,8 +17,9 @@ AI-interview/                                # 项目根目录，包含前后端
 │  ├─ pyproject.toml                         # Python 依赖与构建配置
 │  ├─ data/                                  # 本地运行数据目录（SQLite 文件位置）
 │  │  └─ .gitkeep                            # 占位文件，保证空目录可被 Git 跟踪
-│  ├─ tests/                                 # 后端测试目录（当前仅初始化文件）
-│  │  └─ __init__.py                         # 测试包初始化文件
+│  ├─ tests/                                 # 后端测试目录
+│  │  ├─ __init__.py                         # 测试包初始化文件
+│  │  └─ test_sessions_api.py                # 会话 API 关键流程自动化测试
 │  └─ app/                                   # 后端应用核心代码
 │     ├─ __init__.py                         # 应用包初始化文件
 │     ├─ main.py                             # FastAPI 入口与路由注册
@@ -78,3 +79,4 @@ AI-interview/                                # 项目根目录，包含前后端
 - 目录结构发生变化后，同步更新本文件。
 - `docs/version.md` 只记录已完成更新；计划内容放在 `docs/requirements/`。
 - 架构层面的变化需要同步更新 `docs/architecture.md`。
+
