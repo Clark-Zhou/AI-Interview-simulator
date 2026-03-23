@@ -1,8 +1,17 @@
-# AI Interview Simulator
+﻿# AI Interview Simulator
 
 一个面向求职场景的 AI 面试模拟平台。
 
 用户上传简历和目标岗位信息后，系统生成贴合岗位的面试题，模拟多轮问答，并在结束后输出结构化反馈报告，帮助用户发现回答中的问题并持续改进。
+
+## Testing
+
+Backend testing steps are documented in `docs/testing.md`.
+
+- Automated regression: `python -m unittest tests.test_sessions_api -v`
+- Manual smoke: verify `/health`, `POST /api/sessions`, `GET /api/sessions/{id}`, `GET /api/sessions/{id}/questions`
+
+Run automated tests first after backend changes, then run one smoke test pass.
 
 ## Why This Project
 
@@ -520,3 +529,5 @@ README 不一定是你写的“第一个文档”，但它通常应该是最先�
 4. 项目初始化和编码
 
 所以先写 README 是对的，而且很有必要。
+
+

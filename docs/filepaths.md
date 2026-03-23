@@ -9,6 +9,7 @@ AI-interview/                                # 项目根目录，包含前后端
 │  ├─ architecture.md                        # 当前系统架构基线（As-Is）与近期演进方向
 │  ├─ version.md                             # 已完成更新记录（只记录落地变更）
 │  ├─ filepaths.md                           # 项目目录结构与职责说明（本文件）
+│  ├─ testing.md                             # 后端自动化与手动测试说明
 │  ├─ 三步实施计划.md                         # 三步总计划（宏观路线）
 │  └─ requirements/                          # 按版本拆分的需求与阶段计划
 │     └─ 0.1.md                              # #0.1 需求文档（按 phase 拆分，含测试与验收）
@@ -79,4 +80,5 @@ AI-interview/                                # 项目根目录，包含前后端
 - 目录结构发生变化后，同步更新本文件。
 - `docs/version.md` 只记录已完成更新；计划内容放在 `docs/requirements/`。
 - 架构层面的变化需要同步更新 `docs/architecture.md`。
+
 
