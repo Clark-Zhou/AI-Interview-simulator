@@ -311,23 +311,23 @@ MVP 可以先围绕下面几个核心实体设计：
 - `feedback_reports`
   - 单题反馈和最终总结
 
-## API Draft
+## API Status
 
-MVP 可以先按下面的接口拆分：
+### Implemented in #0.1
 
-- `POST /sessions`
-  - 创建一场模拟面试
-- `POST /sessions/{id}/generate-questions`
-  - 生成问题
-- `GET /sessions/{id}/questions`
-  - 获取问题列表
-- `POST /questions/{id}/answer`
-  - 提交回答并生成反馈
-- `GET /sessions/{id}/report`
-  - 获取本场面试总结报告
-- `GET /sessions`
-  - 获取历史面试记录
+- `GET /health`
+- `POST /api/sessions`
+- `GET /api/sessions/{id}`
+- `GET /api/sessions/{id}/questions`
 
+### Planned in later versions
+
+- `POST /api/sessions/{id}/answers`
+  - Submit answer and produce per-question feedback
+- `GET /api/sessions/{id}/report`
+  - Get final interview report
+- `GET /api/sessions`
+  - Query session history
 ## Success Criteria
 
 如果 MVP 达到下面这些标准，就说明第一版是成立的：
@@ -364,7 +364,7 @@ MVP 可以先按下面的接口拆分：
 
 ## Project Structure
 
-当前项目骨架如下：
+当前项目结构如下（与当前代码一致）：
 
 ```text
 .
@@ -396,7 +396,8 @@ MVP 可以先按下面的接口拆分：
 │  ├─ data/
 │  │  └─ .gitkeep
 │  ├─ tests/
-│  │  └─ __init__.py
+│  │  ├─ __init__.py
+│  │  └─ test_sessions_api.py
 │  └─ app/
 │     ├─ __init__.py
 │     ├─ main.py
@@ -430,104 +431,46 @@ MVP 可以先按下面的接口拆分：
 │        ├─ interview_service.py
 │        └─ report_service.py
 └─ docs/
-   └─ architecture.md
+   ├─ architecture.md
+   ├─ filepaths.md
+   ├─ testing.md
+   ├─ version.md
+   └─ requirements/
+      └─ 0.1.md
 ```
 
 ### File Responsibilities
 
-- `.gitignore`
-  - 忽略依赖目录、本地环境变量和本地 SQLite 数据库文件
-- `README.md`
-  - 项目总说明、MVP 边界、技术决策和目录说明
-- `frontend/.env.example`
-  - 前端本地环境变量示例，当前主要是后端 API 地址
-- `frontend/package.json`
-  - 前端依赖和运行脚本定义
-- `frontend/tsconfig.json`
-  - 前端 TypeScript 编译配置
-- `frontend/index.html`
-  - Vite 前端入口 HTML
-- `frontend/src/main.tsx`
-  - React 应用挂载入口
-- `frontend/src/App.tsx`
-  - 前端路由总入口
-- `frontend/src/styles.css`
-  - 当前全局样式占位文件
-- `frontend/src/components/Layout.tsx`
-  - 页面公共布局，例如头部导航
-- `frontend/src/pages/CreateSessionPage.tsx`
-  - 创建模拟面试的页面
-- `frontend/src/pages/InterviewPage.tsx`
-  - 面试问答主页面
-- `frontend/src/pages/ReportPage.tsx`
-  - 单场面试总结报告页面
-- `frontend/src/pages/HistoryPage.tsx`
-  - 历史记录页面
-- `frontend/src/services/api.ts`
-  - 前端请求后端 API 的封装入口
-- `frontend/src/types/interview.ts`
-  - 前端共享类型定义
-- `backend/.env.example`
-  - 后端环境变量示例，包括数据库地址和 SiliconFlow 配置
-- `backend/pyproject.toml`
-  - 后端依赖和 Python 项目配置
-- `backend/data/.gitkeep`
-  - 保留本地数据库目录，后续 `app.db` 会默认落在这里
-- `backend/tests/__init__.py`
-  - 后端测试目录占位
-- `backend/app/main.py`
-  - FastAPI 应用入口
-- `backend/app/api/routes/health.py`
-  - 健康检查接口
 - `backend/app/api/routes/sessions.py`
-  - 面试会话相关接口入口
-- `backend/app/core/config.py`
-  - 项目配置中心，读取数据库和模型相关配置
-- `backend/app/db/base.py`
-  - SQLAlchemy 模型基类
-- `backend/app/db/session.py`
-  - 数据库引擎和会话工厂
-- `backend/app/models/interview.py`
-  - 面试会话等数据库模型定义
-- `backend/app/schemas/interview.py`
-  - 接口请求/响应的数据结构定义
+  - 已接入服务层，提供创建会话与会话/题目查询接口
 - `backend/app/services/interview_service.py`
-  - 面试流程相关业务逻辑
-- `backend/app/services/report_service.py`
-  - 报告生成与汇总逻辑
-- `backend/app/llm/client.py`
-  - 统一的 LLM 调用入口
-- `backend/app/llm/providers/siliconflow.py`
-  - SiliconFlow 提供商适配层
+  - 会话创建、规则化出题、查询与异常统一
+- `backend/app/models/interview.py`
+  - `InterviewSession` / `InterviewQuestion` ORM 模型与关联关系
+- `backend/tests/test_sessions_api.py`
+  - 后端 API 核心链路自动化测试（5 条）
+- `docs/testing.md`
+  - 自动化测试与手动 smoke 测试说明
 - `docs/architecture.md`
-  - 后续架构说明文档存放处
+  - 当前架构基线（As-Is）
+- `docs/version.md`
+  - 版本变更记录（已完成项）
 
 ## Current Status
 
-当前处于项目定义阶段，下一步优先事项：
+当前状态：`#0.1` 已完成，后端最小可用链路已打通。
 
-1. 明确 MVP 功能边界
-2. 设计页面与接口
-3. 定义数据库表结构
-4. 搭建前后端项目骨架
+已完成：
 
-## Notes
+1. 会话创建：`POST /api/sessions`
+2. 会话查询：`GET /api/sessions/{session_id}`
+3. 题目查询：`GET /api/sessions/{session_id}/questions`
+4. 自动化测试：`backend/tests/test_sessions_api.py`（5/5 通过）
+5. 手动 smoke 测试流程：`docs/testing.md`
 
-README 不一定是你写的“第一个文档”，但它通常应该是最先完成的核心文档之一。
+下一步重点（`#0.2` 可选方向）：
 
-原因很简单：
-
-- README 定义项目要解决什么问题
-- README 帮你收敛 MVP 边界
-- README 也是之后 GitHub 展示时别人最先看到的内容
-
-对个人项目来说，比较合理的启动顺序通常是：
-
-1. README
-2. MVP 功能清单
-3. 页面/API/数据库草图
-4. 项目初始化和编码
-
-所以先写 README 是对的，而且很有必要。
-
+1. 前端接入上述后端接口，完成最小联调
+2. 回答提交与反馈闭环（answers/report）
+3. 增加更细粒度的回归测试（如并发场景）
 
